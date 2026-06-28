@@ -126,13 +126,16 @@
                     <div><button class = 'signbut' onclick = "displayString = ''; display(); lastEntry = ''">C</button></div>
                     <div><button class = 'signbut' onclick = "
                         try {
-                            displayString = eval(displayString);
+                            // Remove leading zeros from numbers
+                            const expression = displayString.replace(/\b0+(\d+)/g, "$1");
+                        
+                            displayString = eval(expression).toString();
                             display();
                         }
                         catch (error) {
-                            displayString = `ERROR`;
+                            displayString = "Error";
                             display();
-                            displayString = '0'
+                            displayString = '0';
                         }
                     ">=</button></div>
 
