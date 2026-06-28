@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <title>Calculator</title>
+
+        <style>
+
+            body {
+                background-color: black;
+                
+            }
+
+            .overall {
+                display: flex;
+                text-align: center;
+                justify-content: center;
+                vertical-align: center;
+            }
+            .calcbod {
+                display: grid;
+                grid-template-columns: 100px 100px 100px 100px;
+                column-gap: 2px;
+                row-gap: 10px;
+            }
+
+            .titlecard {
+                text-align: center;
+                font-size: 40px;
+                font-weight: bold;
+                font-family: Arial;
+                color: orange;
+            }
+
+
+            .calcbody {
+                display: grid;
+                grid-template-columns: 400px;
+                width: 400px;
+                background-color: black;
+                padding: 15px;
+               
+            }
+            .displaybox {
+                background-color: white;
+                width: 100%;
+                margin-bottom: 15px;
+                height: 80px;
+                
+                display: flex;
+                justify-content: flex-start;
+                align-items: flex-start;
+                padding: 5px;
+                
+            }
+
+            .numbut {
+                color: white;
+                font-family: Arial;
+                font-size: 70px;
+                width: 90px;
+                height: 90px;
+                background-color: black;
+                border-style: solid;
+                border-color: white;
+                border-radius: 50px;
+                cursor: pointer;
+            }
+
+            .signbut {
+                color: white;
+                font-family: Arial;
+                font-size: 70px;
+                width: 90px;
+                height: 90px;
+                background-color: orange;
+                border-style: solid;
+                border-color: white;
+                border-radius: 50px;    
+                cursor: pointer;           
+            }
+            .display {
+                color: black;
+                font-family: Arial;
+                font-size: 35px;
+                margin: 0;
+                padding: 10px;
+                
+            }
+            
+
+
+        </style>
+    </head>
+
+
+    <body>
+        <div class = 'titlecard'><p>CALCULATOR<br><br></p></div>
+        <div class = 'overall'>
+            
+
+            <div class = 'calcbody'>
+                <div class = 'displaybox'>
+                    <p class = "display"></p>
+                </div>
+
+                <div class = 'calcbod'>
+                    <div><button class = 'numbut' onclick = "displayString += '1'; display(); lastEntry = '1'">1</button></div>
+                    <div><button class = 'numbut' onclick = "displayString += '2'; display(); lastEntry = '2'">2</button></div>
+                    <div><button class = 'numbut' onclick = "displayString += '3'; display(); lastEntry = '3'">3</button></div>
+                    <div><button class = 'signbut' onclick = "displayString += ' + '; display(); lastEntry = '+'">+</button></div>
+                    <div><button class = 'numbut' onclick = "displayString += '4'; display(); lastEntry = '4'">4</button></div>
+                    <div><button class = 'numbut' onclick = "displayString += '5'; display(); lastEntry = '5'">5</button></div>
+                    <div><button class = 'numbut' onclick = "displayString += '6'; display(); lastEntry = '6'">6</button></div>
+                    <div><button class = 'signbut'onclick = "displayString += ' - '; display(); lastEntry = '-'">-</button></div>
+                    <div><button class = 'numbut' onclick = "displayString += '7'; display(); lastEntry = '7'">7</button></div>
+                    <div><button class = 'numbut' onclick = "displayString += '8'; display(); lastEntry = '8'">8</button></div>
+                    <div><button class = 'numbut' onclick = "displayString += '9'; display(); lastEntry = '9'">9</button></div>
+                    <div><button class = 'signbut' onclick = "displayString += ' * '; display(); lastEntry = '*'">*</button></div>
+                    <div><button class = 'numbut' onclick = "displayString += '0'; display(); lastEntry = '0'">0</button></div>
+                    <div><button class = 'numbut' onclick = "displayString += '.'; display(); lastEntry = '.'">.</button></div>
+                    <div><button class = 'signbut' onclick = "displayString = displayString.slice(0,-1); display();">B</button></div>
+                    <div><button class = 'signbut' onclick = "displayString += ' / '; display();  lastEntry = '/'">/</button></div>
+                    <div><button class = 'numbut' onclick = "displayString += ' ('; display(); lastEntry = '('">(</button></div>
+                    <div><button class = 'numbut' onclick = "displayString += ') '; display(); lastEntry = ')'">)</button></div>
+                    <div><button class = 'signbut' onclick = "displayString = ''; display(); lastEntry = ''">C</button></div>
+                    <div><button class = 'signbut' onclick = "
+                        try {
+                            displayString = eval(displayString);
+                            display();
+                        }
+                        catch (error) {
+                            displayString = `ERROR`;
+                            display();
+                            displayString = '0'
+                        }
+                    ">=</button></div>
+
+
+                </div>
+
+
+                <script>
+                    let displayString = '';
+                    let lastEntry = '';
+                    document.querySelector('.display').innerHTML = `${displayString}`;
+                    function display(){
+                        document.querySelector('.display').innerHTML = `${displayString}`;
+                    }
+
+
+                </script>
+
+
+            </div>
+
+
+
+
+
+        </div>
+
+    </body>
+</html>
