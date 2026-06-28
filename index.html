@@ -124,20 +124,7 @@
                     <div><button class = 'numbut' onclick = "displayString += ' ('; display(); lastEntry = '('">(</button></div>
                     <div><button class = 'numbut' onclick = "displayString += ') '; display(); lastEntry = ')'">)</button></div>
                     <div><button class = 'signbut' onclick = "displayString = ''; display(); lastEntry = ''">C</button></div>
-                    <div><button class = 'signbut' onclick = "
-                        try {
-                            // Remove leading zeros from numbers
-                            const expression = displayString.replace(/\b0+(\d+)/g, "$1");
-                        
-                            displayString = eval(expression).toString();
-                            display();
-                        }
-                        catch (error) {
-                            displayString = "Error";
-                            display();
-                            displayString = '0';
-                        }
-                    ">=</button></div>
+                    <div><button class = 'signbut' onclick = "evaluateExpression()">=</button></div>
 
 
                 </div>
@@ -149,6 +136,20 @@
                     document.querySelector('.display').innerHTML = `${displayString}`;
                     function display(){
                         document.querySelector('.display').innerHTML = `${displayString}`;
+                    }
+
+                    function evaluateExpression() {
+                        try {
+                            const expression = displayString.replace(/\b0+(\d+)/g, "$1");
+                    
+                            displayString = eval(expression).toString();
+                            display();
+                        } catch (error) {
+                            displayString = "Error";
+                            display();
+                    
+                            displayString = "0";
+                        }
                     }
 
 
